@@ -1,33 +1,6 @@
-@import "tailwindcss";
-
-/* Impressão / salvar como PDF da identificação do associado. */
-@media print {
-  @page {
-    margin: 12mm;
-  }
-
-  html,
-  body {
-    background: #ffffff !important;
-  }
-
-  .no-print {
-    display: none !important;
-  }
-
-  /* Mantém a credencial legível em preto e branco */
-  .print-area {
-    box-shadow: none !important;
-    border: 1px solid #94a3b8 !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    max-width: 420px;
-    margin: 0 auto;
-  }
-
-  /* Garante que o cabeçalho verde e o QR Code sejam impressos */
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-}
+@import 'tailwindcss';
+@import './base.css';
+@import './dashboard.css';
+@import './community.css';
+@import './conversation.css';
+@import './seguranca.css';

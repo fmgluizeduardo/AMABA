@@ -1,3 +1,24 @@
+# Dependencies and builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local configuration and secrets
 .env
-.env.local
-node_modules
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.key
+
+# Temporary files and design sources
+artwork/
+*.log
+.DS_Store
+
+.vercel
+.env*

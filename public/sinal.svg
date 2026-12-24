@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Motora Barretos">
+  <defs>
+    <linearGradient id="gold" x2=".32" y2="1"><stop stop-color="#ffda10"/><stop offset=".49" stop-color="#ffc400"/><stop offset="1" stop-color="#ffae00"/></linearGradient>
+    <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d6d9df"/></linearGradient>
+    <linearGradient id="night" x2=".7" y2="1"><stop stop-color="#232429"/><stop offset=".62" stop-color="#090a0b"/><stop offset="1" stop-color="#020203"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#night)"/>
+  <path fill="url(#gold)" d="M91 148C32 173-30 224 210 217 97 208 17 200 97 155Z"/>
+  <path fill="url(#silver)" d="M188 146C60 167 51 199 198 204 103 192 95 183 188 146Z"/>
+  <path fill="url(#gold)" fill-rule="evenodd" d="M111 38a46 46 0 0 1 46 46c0 30-30 61-46 85-15-24-46-55-46-85a46 46 0 0 1 46-46Zm0 20a26 26 0 1 0 0 52 26 26 0 1 0 0-52Z"/>
+  <path fill="#090a0b" d="M148 89h17l-9 16h-17zm-18 32h17l-9 16h-17z"/>
+  <path fill="url(#gold)" d="M165 89h17l-9 16h-17zm34 0h17l-9 16h-17zm-51 16h8l-9 16h-11zm25 0h17l-9 16h-17zm-26 16h17l-9 16h-17zm34 0h17l-9 16h-17z"/>
+</svg>

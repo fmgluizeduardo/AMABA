@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 0 349 135" role="img" aria-label="Motora Barretos">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffda16"/><stop offset=".53" stop-color="#ffc400"/><stop offset="1" stop-color="#ffae00"/></linearGradient>
+    <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".63" stop-color="#fafafa"/><stop offset="1" stop-color="#c8cbd1"/></linearGradient>
+    <path id="m" d="M0 32V0h11l8 15 8-15h11v32H28V15l-7 12h-5L10 15v17z"/>
+    <path id="o" d="M11 0h11q11 0 11 10v12q0 10-11 10H11Q0 32 0 22V10Q0 0 11 0m3 8q-4 0-4 4v8q0 4 4 4h5q4 0 4-4v-8q0-4-4-4z"/>
+    <path id="t" d="M0 0h32v8H21v24H11V8H0z"/>
+    <path id="r" d="M0 32V0h22q11 0 11 10 0 8-7 10l8 12H22l-7-11h-5v11zM10 8v6h9q4 0 4-3t-4-3z"/>
+    <path id="a" d="M0 32 13 0h12l13 32H27l-2-6H13l-2 6zm15.5-13h7L19 9z"/>
+    <path id="b" d="M0 32V0h22q10 0 10 8 0 6-5 7 6 1 6 8 0 9-10 9zm10-25v6h8q4 0 4-3t-4-3zm0 12v6h9q4 0 4-3t-4-3z"/>
+    <path id="e" d="M0 32V0h30v8H10v4.5h18v7H10V24h20v8z"/>
+    <path id="s" d="M31 0v8H13q-3 0-3 2t3 2h9q10 0 10 9 0 11-11 11H0v-8h19q3 0 3-2t-3-2h-8Q0 20 0 11 0 0 11 0z"/>
+  </defs>
+  <path fill="url(#silver)" d="M88 26C128 13 150 2 184 2s50 12 72 22c28-1 56 0 72 23-24-17-45-17-76-18C222 15 211 6 179 6c-28 0-64 12-91 20ZM61 32c42-9 120 9 176-1-12 10-129 4-176 1Zm195-1c21-1 48 2 60 10l-34-7z"/>
+  <path fill="url(#gold)" d="m60 32 4-4 11-1-11 5zm79-9 25-9-17 8 43 6c-19 0-39-1-51-5zM27 76c2 5-1 4 1 7-51 36 23 43 97 48C10 133-36 107 27 76z"/>
+  <path fill="url(#silver)" d="M81 68C35 93 26 108 78 122 9 112 15 93 81 68Z"/>
+  <path fill="url(#gold)" fill-rule="evenodd" d="M46 31a21 21 0 0 1 21 21c0 14-14 27-21 39-7-12-21-25-21-39a21 21 0 0 1 21-21zm0 9a12 12 0 1 0 0 24 12 12 0 1 0 0-24Z"/>
+  <path fill="#0c0c0e" d="m59 57 7 0-4 7h-7zm-8 14h7l-4 6h-7z"/>
+  <path fill="url(#gold)" d="m69 57 9 0-4 7h-9zm-12 7h8l-4 7h-8z"/>
+  <g fill="url(#silver)" fill-rule="evenodd" transform="translate(93 45) skewX(-14) scale(1.036 1.03)">
+    <use href="#m"/><use href="#o" x="42"/><use href="#t" x="78"/><use href="#o" x="113"/><use href="#r" x="150"/><use href="#a" x="185"/>
+  </g>
+  <g fill="url(#gold)" fill-rule="evenodd" transform="translate(84 83) skewX(-14) scale(.903 1.02)">
+    <use href="#b"/><use href="#a" x="34"/><use href="#r" x="74"/><use href="#r" x="111"/><use href="#e" x="148"/><use href="#t" x="181"/><use href="#o" x="216"/><use href="#s" x="253"/>
+  </g>
+  <path fill="url(#gold)" d="m90 124 239-3-15 4-217 1z"/>
+</svg>

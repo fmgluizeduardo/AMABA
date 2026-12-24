@@ -1,0 +1,43 @@
+name: Verificar Motora Barretos
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: motora_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres@127.0.0.1:5432/motora_ci
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npx drizzle-kit migrate
+      - run: npx next typegen
+      - run: npm exec tsc -- --noEmit --pretty false
+      - run: npx eslint src --quiet
+      - run: npm run build
+      - name: Testar a API com contas temporárias
+        run: |
+          export ADMIN_CODE=$(openssl rand -hex 32)
+          npm run start -- -H 127.0.0.1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry-connrefused --retry 12 --retry-delay 1 http://127.0.0.1:3000/api/health
+          MOTORA_TESTES=1 node --test tests/comunidade.test.mjs

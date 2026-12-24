@@ -1,61 +1,38 @@
-# AMABA — Associação de Motoristas de Aplicativos de Barretos
+# Motora Barretos
 
-Sistema de cadastro de associados com identificação digital e QR Code de validação pública.
+Aplicativo privado da comunidade de motoristas de aplicativo de Barretos. Entra quem foi convidado, enviou a ficha completa e foi aprovado por um administrador.
 
-## Stack
+## Comece por aqui
 
-Next.js (App Router) · TypeScript · Tailwind CSS · PostgreSQL (Neon) · Drizzle ORM · Zod · qrcode
+| Ordem | Documento | Para quê |
+| --- | --- | --- |
+| 1 | [Publicar pelo VS Code](docs/1-publicar-pelo-vscode.md) | Colocar o site no ar, do zero, sem saber programar |
+| 2 | [Primeiro acesso do administrador](docs/2-primeiro-acesso-administrador.md) | Criar a sua conta de administrador |
+| 3 | [Manual do administrador](docs/3-manual-do-administrador.md) | Aprovar, cadastrar, editar, remover, responder relatos |
+| 4 | [Manual do motorista](docs/4-manual-do-motorista.md) | Instalar, usar o alarme, convidar. Pode enviar ao grupo |
+| 5 | [Banco de dados](docs/5-banco-de-dados.md) | O que cada tabela guarda |
+| 6 | [Código explicado](docs/6-codigo-explicado.md) | O que faz cada arquivo e onde mudar textos |
+| 7 | [Problemas comuns](docs/7-problemas-comuns.md) | Soluções para as falhas mais prováveis |
+| 8 | [Custos, privacidade e cuidados](docs/8-custos-privacidade-e-cuidados.md) | Leia antes de liberar para o grupo |
 
-## Rodando localmente (VS Code)
+## Quem pode fazer o quê
 
-```bash
-npm install
-cp .env.local.example .env.local   # preencha DATABASE_URL com a string do Neon
-npx drizzle-kit push               # cria a tabela `associados`
-npm run dev
-```
+| Ação | Motorista | Moderador | Administrador |
+| --- | :-: | :-: | :-: |
+| Conversar, publicar, criar grupos, agendar | Sim | Sim | Sim |
+| Acionar, responder e encerrar alarme | Sim | Sim | Sim |
+| Convidar motoristas | Sim | Sim | Sim |
+| Registrar denúncia ou sugestão e ver as próprias | Sim | Sim | Sim |
+| Fixar avisos e apagar conteúdo de outros | Não | Sim | Sim |
+| **Aprovar, cadastrar, editar, suspender e remover motoristas** | Não | Não | **Sim** |
+| Ver placa, e-mail, selfie original e print da Uber | Não | Não | Sim |
+| Ler e responder todas as denúncias | Não | Não | Sim |
+| Consultar e baixar os registros | Não | Não | Sim |
 
-Acesse `http://localhost:3000`.
+Essas regras são conferidas no servidor a cada ação, não apenas escondendo botões.
 
-## Variáveis de ambiente
+## Resumo técnico
 
-| Variável              | Obrigatória | Descrição                                                                 |
-| --------------------- | ----------- | ------------------------------------------------------------------------- |
-| `DATABASE_URL`        | Sim         | Connection string do Neon. Usada **somente no servidor**.                   |
-| `NEXT_PUBLIC_APP_URL` | Não         | Domínio público usado no QR Code. Se vazio, a origem é detectada automaticamente. |
+Next.js (App Router), TypeScript, PostgreSQL com Drizzle ORM, hospedagem Vercel e banco Neon. As tabelas são criadas automaticamente a cada publicação pelas migrações da pasta `drizzle/`. O GitHub executa os testes de `tests/` a cada envio, com um banco descartável.
 
-## Deploy na Vercel
-
-1. Importe o repositório na Vercel.
-2. Em *Settings → Environment Variables*, defina `DATABASE_URL` (Neon) e, opcionalmente, `NEXT_PUBLIC_APP_URL` (ex.: `https://amaba.vercel.app`).
-3. Deploy. Nenhuma credencial fica no código.
-
-## Rotas
-
-| Rota                          | Descrição                                                  |
-| ----------------------------- | ---------------------------------------------------------- |
-| `/`                           | Página inicial                                              |
-| `/cadastro`                   | Formulário de cadastro                                      |
-| `/associado/[id]`             | Identificação individual com QR Code                        |
-| `/associado/[id]/portaria`    | Modo de apresentação (alto contraste)                       |
-| `/validar/[id]`               | Página pública de validação (destino do QR Code)            |
-| `/recuperar`                  | Recuperação do cadastro por CPF **+** placa                 |
-| `POST /api/associados`        | Criação de associado                                        |
-| `POST /api/associados/recuperar` | Localiza o UUID a partir de CPF + placa                  |
-
-## Teste end-to-end
-
-Com o servidor rodando:
-
-```bash
-node scripts/e2e-qr-test.mjs http://localhost:3000
-```
-
-O script cria um associado, **decodifica de verdade** o QR Code renderizado na página
-(rasterizando o SVG e lendo com `jsQR`) e valida todo o fluxo público.
-
-## Privacidade
-
-- O QR Code contém **apenas** a URL de validação — nenhum dado pessoal.
-- O CPF é sempre exibido mascarado (`***.***.123-45`).
-- A recuperação exige CPF **e** placa; não há consulta por nome.
+Para rodar no computador: copie `.env.example` para `.env.local`, preencha `DATABASE_URL` e use `npm install` e `npm run dev`. As tabelas são criadas ao ligar. Com um banco instalado no próprio computador e sem `ADMIN_CODE`, o código do primeiro acesso é `MOTORA-LOCAL`.
