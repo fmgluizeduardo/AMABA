@@ -2,7 +2,7 @@
 
 Faça isso logo depois de publicar, antes de enviar o link a alguém.
 
-1. Abra o link do aplicativo, por exemplo `https://motora-barretos.vercel.app`.
+1. Abra `https://amaba.vercel.app`.
 2. Como ainda não existe administrador, aparece a tela **Primeiro acesso**.
 3. Preencha:
    - **Código do primeiro acesso:** o valor que você colocou em `ADMIN_CODE` na Vercel.

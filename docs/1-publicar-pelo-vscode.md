@@ -68,7 +68,7 @@ Se o botão não aparecer, aperte `Ctrl+Shift+P`, digite `Publish to GitHub` e a
 1. Abra a aba **Deployments**.
 2. Na primeira linha, clique nos três pontos e em **Redeploy**.
 3. Espere aparecer **Ready**. Nesse momento todas as tabelas já foram criadas.
-4. Na página inicial do projeto, copie o endereço em **Domains**, parecido com `motora-barretos.vercel.app`. **Esse é o link do aplicativo.** Não use os endereços compridos da lista de publicações: eles podem pedir login da Vercel.
+4. O domínio deste projeto é `https://amaba.vercel.app`. **Esse é o link do aplicativo.** Não use os endereços compridos da lista de publicações: eles podem pedir login da Vercel.
 
 Agora siga para [2. Primeiro acesso do administrador](2-primeiro-acesso-administrador.md). **Faça isso antes de divulgar o link.**
 
